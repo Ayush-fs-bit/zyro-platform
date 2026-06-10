@@ -1,0 +1,19 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="64"
+  height="64"
+  viewBox="0 0 24 24"
+  fill="currentColor"
+>
+  <!-- Left Person -->
+  <circle cx="4" cy="12" r="2.2" />
+  <path d="M0.8 20c0-1.9 1.5-3.3 3.2-3.3S7.2 18.1 7.2 20v1H0.8v-1z" />
+
+  <!-- Center Person -->
+  <circle cx="12" cy="10.5" r="3" />
+  <path d="M7.5 20c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2v1h-9v-1z" />
+
+  <!-- Right Person -->
+  <circle cx="20" cy="12" r="2.2" />
+  <path d="M16.8 20c0-1.9 1.5-3.3 3.2-3.3s3.2 1.4 3.2 3.3v1h-6.4v-1z" />
+</svg>
