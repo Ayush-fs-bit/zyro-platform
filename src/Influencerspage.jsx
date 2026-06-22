@@ -1,0 +1,279 @@
+import { useEffect, useState } from "react";
+
+const Influencerspage = () => {
+
+
+  const influencers=[
+    {name:"Ayush",id:1,city:"khopoli",platforms:['instagram','youtube'],categories:['food','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:12000},
+    {name:"Ayush",id:2,city:"karjat",platforms:['instagram','youtube'],categories:['food','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:13000},
+    {name:"Ayush",id:3,city:"thane",platforms:['instagram'],categories:['fitness','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:12000},
+    {name:"Ayush",id:4,city:"thane",platforms:['instagram','youtube'],categories:['fitness','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:20000},
+    {name:"Ayush",id:5,city:"mumbai",platforms:['instagram','youtube'],categories:['gaming','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:12000},
+    {name:"Ayush",id:6,city:"mumbai",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:40000}
+  ];
+
+  const [locations,setLocations]=useState([]);
+
+  const [selectedLocations,setSelectedLocations]=useState([]);
+
+  useEffect(()=>{console.log(selectedLocations)} 
+  ,[selectedLocations]);
+
+  const [formCategories,setFormCategories]=useState([{id:"all",text:"All Categories",checked:true},
+    {id:"lifestyle",text:"Lifestyle",checked:false},
+    {id:"fashion",text:"Fashion",checked:false},
+    {id:"food",text:"Food",checked:false},
+    {id:"technology",text:"Technology",checked:false},
+    {id:"fitness",text:"Fitness",checked:false},
+    {id:"Travel",text:"Travel",checked:false},
+    {id:"Beauty",text:"Beauty",checked:false},
+    {id:"gaming",text:"Gaming",checked:false},
+    {id:"education",text:"Education",checked:false}
+  ]);
+
+  const selectedCategories=formCategories.filter((c)=>c.checked === true);
+  const selectedCategoriesIds=selectedCategories.map((c)=>c.id);
+
+  useEffect(()=>{
+    const cnt=selectedCategories.filter((c)=>c.checked===true);
+    if(cnt.length===0){
+      setFormCategories((prev) =>
+      prev.map((cat) =>
+        cat.id === "all" ? { ...cat, checked: true } : cat
+      )
+      );
+    }  
+  },[selectedCategories])
+
+  const [formPlatform,setFormPlatform]=useState([
+    {id:"allplatforms",text:"All Platforms",checked:true},
+    {id:"instagram",text:"Instagram",checked:false},
+    {id:"youtube",text:"Youtube",checked:false}
+  ]);
+
+  const selectedPlatforms=formPlatform.filter((p)=>p.checked === true);
+  const selectedPlatformsIds=selectedPlatforms.map((p)=>p.id);
+
+  useEffect(()=>{
+    const cnt=selectedPlatforms.filter((p)=>p.checked===true);
+
+    if(cnt.length===0){
+      setFormPlatform((prev)=>
+        prev.map((p)=>p.id==="allplatforms"?{...p,checked:true}:p)
+      )
+    }
+  },[selectedPlatforms])
+
+  const [minFollowers,setMinFollowers]=useState(1000);
+  const [maxFollowers,setMaxFollowres]=useState(15000);
+
+  const minAllowedFol=1000;
+  const maxAllowedFol=100000;
+
+  const minPercent = ((minFollowers -minAllowedFol)/(maxAllowedFol-minAllowedFol)*100);
+  const maxPercent = ((maxFollowers-minAllowedFol)/(maxAllowedFol-minAllowedFol)*100);
+
+
+  //filtering
+  const locationFilteredInfluencers=locationFilter();
+  const platformFilteredInfluencers=platformFilter();
+  const categoryFilteredInfluencers=categoryFilter();
+  const followersFilteredInfluencers=followersFilter();
+
+  const showFollowers=followersFilteredInfluencers.length>0;
+  
+  
+  
+  function handleSelectCategory(id){
+    if(id ==="all" && !selectedCategoriesIds.includes("all")){
+      setFormCategories((prev)=> 
+      prev.map((cat)=>cat.id===id?{...cat,checked:!cat.checked}:{...cat,checked:false})
+    )
+    }else if(id !=="all"){
+      setFormCategories((prev)=>{
+        return prev.map((cat)=>(cat.id===id||(cat.id==="all"&& selectedCategoriesIds.includes("all")))?{...cat,checked:!cat.checked}:cat);
+      } 
+      )
+    }
+  }
+
+  function handleSelectPlatform(id){
+    if(id==="allplatforms" && !selectedPlatformsIds.includes('allplatforms')){
+      setFormPlatform((prev)=>
+        prev.map((p)=>p.id===id?{...p,checked:!p.checked}:{...p,checked:false})
+      )
+    }else if(id !== "allplatforms"){
+      setFormPlatform((prev)=>{
+        return prev.map((p)=>(p.id===id||(p.id==="allplatforms"&&selectedPlatformsIds.includes("allplatforms")))?{...p,checked:!p.checked}:p);
+      }
+    )
+    }
+  }
+
+  function handleMinFollowersChange(e){
+    const value=Number(e.target.value);
+
+    if(value<maxFollowers){
+      setMinFollowers(Number(value));
+    }
+  }
+
+  function handleMaxFollowersChange(e){
+    const value=Number(e.target.value);
+
+    if(value>minFollowers){
+      setMaxFollowres(Number(e.target.value));
+    }
+  }
+
+  function handleLocationSearch(e) {
+    const value = e.target.value.toLowerCase();
+
+    if (value.trim().length === 0) {
+      setLocations([]);
+    } else {
+      const uniqueCities = [
+        ...new Set(
+            influencers.filter(i =>
+              i.city.toLowerCase().includes(value)
+            ).map(i => i.city)
+        )
+      ];
+
+      setLocations(uniqueCities);
+    }
+ }
+
+ function toggleLocation(city){
+  setSelectedLocations((prev)=>prev.includes(city)?prev.filter(c=>c !== city):[...prev,city]);
+ }
+
+ function handleUnselectCity(city){
+  setSelectedLocations(prev=>prev.filter(c=>c !== city));
+ }
+
+ function locationFilter(){
+  if(selectedLocations.length===0){
+    return influencers;
+  }
+  const result=influencers.filter((i)=>selectedLocations.includes(i.city));
+  return result;
+ }
+
+ function platformFilter(){
+  if(selectedPlatforms.some((p)=>p.id==="allplatforms")){
+    return locationFilteredInfluencers;
+  }
+  const result=locationFilteredInfluencers.filter((i)=>{
+    return i.platforms.some((p)=>selectedPlatformsIds.includes(p));
+  });
+
+  return result;
+ }
+
+ function categoryFilter(){
+  if(selectedCategories.some((c)=>c.id==="all")){
+    return platformFilteredInfluencers;
+  }
+  const result=platformFilteredInfluencers.filter((i)=>{
+    return i.categories.some((c)=>selectedCategoriesIds.includes(c));
+  });
+
+  return result;
+ }
+ 
+ function followersFilter(){
+  return categoryFilteredInfluencers.filter((i)=>i.followers>minFollowers&&i.followers<maxFollowers);
+ }
+  
+
+  return (
+    <div className="influencers-page">
+      <aside>
+        <div className="ip-aside-header">
+          <p>Filters</p>
+          <button>Reset</button>
+        </div>
+        <div className="filtering-container">
+          <div className="categories-filter">
+            <p>categories</p>
+            {formCategories.map((cat)=>{
+              return <div key={cat.id}><input type="checkbox" checked={cat.checked} id={cat.id} onChange={()=>handleSelectCategory(cat.id)}/><label htmlFor={cat.id}>{cat.text}</label></div>
+            })}
+          </div>
+          <div className="platform-filter">
+            <p>Platform</p>
+            {formPlatform.map((plat)=>{
+              return <div key={plat.id}><input type="checkbox" checked={plat.checked} id={plat.id} onChange={()=>handleSelectPlatform(plat.id)}/><label htmlFor={plat.id}>{plat.text}</label></div>
+            })}
+          </div>
+          <div className="followers-filter">
+            <h4>Followers Range</h4>
+            <div className="followers-content">
+              <div>
+                <label>Min</label>
+                <p>{minFollowers/1000}k</p>
+              </div>
+
+              <div>
+                <label>Max</label>
+                <p>{maxFollowers/1000}k</p>
+              </div>
+            </div>
+
+            <div className="range-slider">
+              <div className="range-fill" style={{
+                left:`${minPercent}%`,
+                width:`${maxPercent-minPercent}%`
+              }}></div>
+
+              <input type="range"className="min-price" value={minFollowers} min="1000" max="100000" step="10" onChange={handleMinFollowersChange}/>
+              <input type="range"className="max-price"   value={maxFollowers} min="1000" max="100000" step="10" onChange={handleMaxFollowersChange}/>
+            </div>
+            
+          </div>
+
+          <div className="location-filter">
+            <h4>Location</h4>
+            <div className="selected-locations">
+              {selectedLocations.map((c)=>{
+                return <div key={c} className="selected-locations-flex">
+                  <p>{c}</p><button onClick={()=>handleUnselectCity(c)}>x</button>
+                </div>
+              })}
+            </div>
+            <input type="text" placeholder="Search Location" onChange={handleLocationSearch}/>
+            <div className="suggest-locations">
+              {locations.map((city)=>
+                <div key={city}>
+                  <input type="checkbox" id={city} checked={selectedLocations.includes(city)} onChange={() => toggleLocation(city)}/>
+                  <label htmlFor={city}>{city}</label>
+                </div>)}
+            </div>
+          </div>
+
+        </div>
+      </aside>
+      <div className="ip-main">
+        {showFollowers && followersFilteredInfluencers.map((i)=>{
+          return <div className="influencer-card" key={i.id}>
+            <div className="influencer-img"></div>
+            <h3>{i.name}</h3>
+            {i.categories.map((c)=><h4 key={c}>{c}</h4>)}
+            <p>{i.bio}</p>
+            <h4>{i.followers}</h4>
+            <p>Followers</p>
+            <div className="influencers-platform">
+              {i.platforms.map((p)=><h4 key={p}>{p}</h4>)}
+            </div>
+          </div>
+        })}
+
+        {!showFollowers && <div>No influencers found in this filter</div>}
+      </div>
+    </div>
+    
+  );
+}
+ 
+export default Influencerspage;

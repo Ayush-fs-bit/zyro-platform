@@ -70,7 +70,9 @@
   color: white;
   position: relative;
 }
-.home-video button{
+.home-video a{
+  display:inline-block;
+  text-decoration: none;
   padding: 20px 60px;
   margin-top: 40px;
   font-size:25px;
@@ -83,7 +85,7 @@
   background-color: #00a269;
   position: relative;
 }
-.home-video button:hover{
+.home-video a:hover{
   background-color: hsl(159, 100%, 35%);
   transform: scale(1.01);
 }
@@ -531,4 +533,87 @@ footer button:hover{
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+
+/*#####################################################INFLUENCERS-PAGE ####################################################*/
+
+.influencers-page{
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  grid-template-rows: 1fr;
+  height: 100dvh;
+}
+.influencers-page aside{
+  background-color: rgb(198, 196, 196);
+}
+.influencers-page .ip-main{
+  background-color: rgb(236, 236, 238);
+}
+
+
+.followers-content{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 10px;
+}
+
+.followers-content p{
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.range-slider{
+  width: 100%;
+  position: relative;
+  margin: 15px 0 30px 0;
+}
+
+.range-fill{
+  height: 6px;
+  background-color: #009e6b;
+  position: absolute;
+  z-index: 1;
+}
+
+.range-slider input[type="range"]{
+  -webkit-appearance:none;
+  width: 100%;
+  background:transparent;
+  position: absolute;
+  left: 0;
+}
+
+.range-slider input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: #009e6b;
+  cursor: pointer;
+  margin-top: -5px;
+  position: relative;
+  z-index: 1;
+}
+
+.range-slider input[type="range"]::-webkit-slider-runnable-track{
+  width: 100%;
+  height: 5px;
+  background: #e8e8e8;
+  border-radius: 3px;
+  border: none;
+}
+
+.ip-main{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap:10px;
+  padding: 20px;
+}
+
+.influencer-card{
+  background-color: rgb(232, 221, 221);
+  padding: 10px 30px;
+  max-height: 300px;
 }

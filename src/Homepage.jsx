@@ -18,6 +18,7 @@ import LinkedinIcon from "./assets/linkedin.svg?react";
 import YoutubeIcon from "./assets/youtube.svg?react";
 import TwitterIcon from "./assets/twitter.svg?react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Homepage = () => {
   const [firstAnswer,setFirstAnswer]=useState(null);
@@ -83,7 +84,7 @@ const Homepage = () => {
         <p>
           Discover verified influencer, collaborate on campaigns,and archive real result for your brand
         </p>
-        <button>Find Influencer</button>
+        <Link to={"/influencerspage"}>Find Influencers</Link>
       </div>
 
       <div className="workflow">
@@ -264,7 +265,7 @@ const Homepage = () => {
               <p>join hundreads of brands and creator growing together</p>
             </div>
           </div>
-          <div>
+          <div className="button-flex">
             <button className="campagin-button">Start A Campagin</button>
             <button className="influencer-button">Join As Influencer</button>
           </div>
@@ -318,7 +319,6 @@ const Homepage = () => {
               <input type="text" placeholder="Enter your email"/>
               <button>Subscribe</button>
             </div>
-            
           </div>
         </footer>
 
