@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import YoutubeIcon from "./assets/youtube.svg?react";
+import InstaIcon from "./assets/instagram.svg?react";
+import LocationIcon from "./assets/location.svg?react";
 
 const Influencerspage = () => {
 
@@ -9,7 +12,13 @@ const Influencerspage = () => {
     {name:"Ayush",id:3,city:"thane",platforms:['instagram'],categories:['fitness','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:12000},
     {name:"Ayush",id:4,city:"thane",platforms:['instagram','youtube'],categories:['fitness','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:20000},
     {name:"Ayush",id:5,city:"mumbai",platforms:['instagram','youtube'],categories:['gaming','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:12000},
-    {name:"Ayush",id:6,city:"mumbai",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:40000}
+    {name:"Ayush",id:6,city:"mumbai",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:40000},
+    {name:"Ayush",id:7,city:"kalot",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
+    {name:"Ayush",id:8,city:"al",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
+    {name:"Ayush",id:9,city:"asma",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
+    {name:"Ayush",id:10,city:"areshan",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
+    {name:"Ayush",id:11,city:"aaaaaaa",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
+    {name:"Ayush",id:12,city:"kalot",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000}
   ];
 
   const [locations,setLocations]=useState([]);
@@ -81,6 +90,7 @@ const Influencerspage = () => {
   const followersFilteredInfluencers=followersFilter();
 
   const showFollowers=followersFilteredInfluencers.length>0;
+  const showLocations=locations.length>0;
   
   
   
@@ -189,50 +199,25 @@ const Influencerspage = () => {
 
   return (
     <div className="influencers-page">
+      <div className="navbar">
+        <div className="nav-left">
+          <p>zyro</p>
+        </div>
+        <div className="nav-right">
+          <p>Explore</p>
+          <p>Become A Creator</p>
+          <p>Log in</p>
+          <p className="join-btn">Join</p>
+        </div>
+      </div>
+
       <aside>
         <div className="ip-aside-header">
-          <p>Filters</p>
+          <h3>Filters</h3>
           <button>Reset</button>
         </div>
+       
         <div className="filtering-container">
-          <div className="categories-filter">
-            <p>categories</p>
-            {formCategories.map((cat)=>{
-              return <div key={cat.id}><input type="checkbox" checked={cat.checked} id={cat.id} onChange={()=>handleSelectCategory(cat.id)}/><label htmlFor={cat.id}>{cat.text}</label></div>
-            })}
-          </div>
-          <div className="platform-filter">
-            <p>Platform</p>
-            {formPlatform.map((plat)=>{
-              return <div key={plat.id}><input type="checkbox" checked={plat.checked} id={plat.id} onChange={()=>handleSelectPlatform(plat.id)}/><label htmlFor={plat.id}>{plat.text}</label></div>
-            })}
-          </div>
-          <div className="followers-filter">
-            <h4>Followers Range</h4>
-            <div className="followers-content">
-              <div>
-                <label>Min</label>
-                <p>{minFollowers/1000}k</p>
-              </div>
-
-              <div>
-                <label>Max</label>
-                <p>{maxFollowers/1000}k</p>
-              </div>
-            </div>
-
-            <div className="range-slider">
-              <div className="range-fill" style={{
-                left:`${minPercent}%`,
-                width:`${maxPercent-minPercent}%`
-              }}></div>
-
-              <input type="range"className="min-price" value={minFollowers} min="1000" max="100000" step="10" onChange={handleMinFollowersChange}/>
-              <input type="range"className="max-price"   value={maxFollowers} min="1000" max="100000" step="10" onChange={handleMaxFollowersChange}/>
-            </div>
-            
-          </div>
-
           <div className="location-filter">
             <h4>Location</h4>
             <div className="selected-locations">
@@ -243,14 +228,48 @@ const Influencerspage = () => {
               })}
             </div>
             <input type="text" placeholder="Search Location" onChange={handleLocationSearch}/>
-            <div className="suggest-locations">
+            {showLocations && <div className="suggest-locations">
               {locations.map((city)=>
-                <div key={city}>
+                <div key={city} className="suggested-location-container">
                   <input type="checkbox" id={city} checked={selectedLocations.includes(city)} onChange={() => toggleLocation(city)}/>
                   <label htmlFor={city}>{city}</label>
                 </div>)}
-            </div>
+            </div>}
           </div>
+
+          <div className="categories-filter">
+            <h4>categories</h4>
+            {formCategories.map((cat)=>{
+              return <div key={cat.id} className="checkbox-categories-container"><input type="checkbox" checked={cat.checked} id={cat.id} onChange={()=>handleSelectCategory(cat.id)}/><label htmlFor={cat.id}>{cat.text}</label></div>
+            })}
+          </div>
+          <div className="platform-filter">
+            <h4>Platform</h4>
+            {formPlatform.map((plat)=>{
+              return <div key={plat.id} className="platform-filter-container"><input type="checkbox" checked={plat.checked} id={plat.id} onChange={()=>handleSelectPlatform(plat.id)}/><label htmlFor={plat.id}>{plat.text}</label></div>
+            })}
+          </div>
+          <div className="followers-filter">
+            <h4>Followers Range</h4>
+
+            <div className="range-slider">
+              <div className="range-fill" style={{
+                left:`${minPercent}%`,
+                width:`${maxPercent-minPercent}%`
+              }}></div>
+              
+              <input type="range"className="min-price" value={minFollowers} min="1000" max="100000" step="10" onChange={handleMinFollowersChange}/>
+              <input type="range"className="max-price"   value={maxFollowers} min="1000" max="100000" step="10" onChange={handleMaxFollowersChange}/>
+            </div>
+
+            <div className="followers-filter-display-container">
+              <div>{minFollowers/1000}k</div>
+              <div>{maxFollowers/1000}k</div>
+            </div>
+            
+          </div>
+
+        
 
         </div>
       </aside>
@@ -258,14 +277,26 @@ const Influencerspage = () => {
         {showFollowers && followersFilteredInfluencers.map((i)=>{
           return <div className="influencer-card" key={i.id}>
             <div className="influencer-img"></div>
-            <h3>{i.name}</h3>
-            {i.categories.map((c)=><h4 key={c}>{c}</h4>)}
-            <p>{i.bio}</p>
-            <h4>{i.followers}</h4>
-            <p>Followers</p>
-            <div className="influencers-platform">
-              {i.platforms.map((p)=><h4 key={p}>{p}</h4>)}
+            <div className="influencer-card-content">
+              <h4>{i.name}</h4>
+              <div className="influencer-card-location"><div><LocationIcon className="location-icon"/></div><h5>{i.city}</h5></div>
+              <div className="influencer-card-categories">{i.categories.map((c)=><p key={c}>{c}</p>)}</div>
+              <p className="influencer-card-bio">{i.bio}</p>
+              <div className="influencer-card-bottom">
+                <div className="influencer-card-followers">
+                  <h5>Followers :</h5>
+                  <h5>{i.followers/1000}k</h5>
+                </div>
+                
+                <div className="influencer-card-platforms">
+                  <h5>Platforms:</h5>{i.platforms.map((p)=>
+                    p==="instagram"?<div><InstaIcon key={p} className="platform-icons"/></div>:<div><YoutubeIcon key={p} className="platform-icons"/></div>
+                  )}
+                </div>
+              </div>
+              <button className="influencer-card-button">View Profile</button>
             </div>
+            
           </div>
         })}
 
