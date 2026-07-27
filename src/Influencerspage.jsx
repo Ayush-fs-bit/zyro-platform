@@ -1,25 +1,27 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import YoutubeIcon from "./assets/youtube.svg?react";
 import InstaIcon from "./assets/instagram.svg?react";
 import LocationIcon from "./assets/location.svg?react";
+import influencers from "./data/influencers";
 
 const Influencerspage = () => {
 
 
-  const influencers=[
-    {name:"Ayush",id:1,city:"khopoli",platforms:['instagram','youtube'],categories:['food','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:12000},
-    {name:"Ayush",id:2,city:"karjat",platforms:['instagram','youtube'],categories:['food','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:13000},
-    {name:"Ayush",id:3,city:"thane",platforms:['instagram'],categories:['fitness','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:12000},
-    {name:"Ayush",id:4,city:"thane",platforms:['instagram','youtube'],categories:['fitness','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:20000},
-    {name:"Ayush",id:5,city:"mumbai",platforms:['instagram','youtube'],categories:['gaming','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:12000},
-    {name:"Ayush",id:6,city:"mumbai",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:40000},
-    {name:"Ayush",id:7,city:"kalot",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
-    {name:"Ayush",id:8,city:"al",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
-    {name:"Ayush",id:9,city:"asma",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
-    {name:"Ayush",id:10,city:"areshan",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
-    {name:"Ayush",id:11,city:"aaaaaaa",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
-    {name:"Ayush",id:12,city:"kalot",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000}
-  ];
+  // const influencers=[
+  //   {name:"Ayush",id:1,city:"khopoli",platforms:['instagram','youtube'],categories:['food','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:12000},
+  //   {name:"Ayush",id:2,city:"karjat",platforms:['instagram','youtube'],categories:['food','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:13000},
+  //   {name:"Ayush",id:3,city:"thane",platforms:['instagram'],categories:['fitness','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:12000},
+  //   {name:"Ayush",id:4,city:"thane",platforms:['instagram','youtube'],categories:['fitness','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:20000},
+  //   {name:"Ayush",id:5,city:"mumbai",platforms:['instagram','youtube'],categories:['gaming','lifestyle'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:12000},
+  //   {name:"Ayush",id:6,city:"mumbai",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator",followers:40000},
+  //   {name:"Ayush",id:7,city:"kalot",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
+  //   {name:"Ayush",id:8,city:"al",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
+  //   {name:"Ayush",id:9,city:"asma",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
+  //   {name:"Ayush",id:10,city:"areshan",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
+  //   {name:"Ayush",id:11,city:"aaaaaaa",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000},
+  //   {name:"Ayush",id:12,city:"kalot",platforms:['instagram','youtube'],categories:['gaming'],profileimage:'/src/assets/background.png',bio:"food and lifestyle creator absbhabahbshbhbhbhbhsbhs shbhbhdbdhsbhs bshsbhsbhsbhsbsh sbhbshsbhsbhsbshbsh",followers:40000}
+  // ];
 
   const [locations,setLocations]=useState([]);
 
@@ -275,7 +277,9 @@ const Influencerspage = () => {
       </aside>
       <div className="ip-main">
         {showFollowers && followersFilteredInfluencers.map((i)=>{
-          return <div className="influencer-card" key={i.id}>
+          return (
+           <Link key={i.id} to={`/creator/${i.id}`}>
+           <div className="influencer-card" >
             <div className="influencer-img"></div>
             <div className="influencer-card-content">
               <h4>{i.name}</h4>
@@ -297,7 +301,8 @@ const Influencerspage = () => {
               <button className="influencer-card-button">View Profile</button>
             </div>
             
-          </div>
+           </div>
+          </Link>);
         })}
 
         {!showFollowers && <div>No influencers found in this filter</div>}
