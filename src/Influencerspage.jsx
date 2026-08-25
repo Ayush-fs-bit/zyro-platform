@@ -278,7 +278,7 @@ const Influencerspage = () => {
       <div className="ip-main">
         {showFollowers && followersFilteredInfluencers.map((i)=>{
           return (
-           <Link key={i.id} to={`/creator/${i.id}`}>
+           <Link className="influencer-card-link" key={i.id} to={`/creator/${i.id}`}>
            <div className="influencer-card" >
             <div className="influencer-img"></div>
             <div className="influencer-card-content">
@@ -298,7 +298,6 @@ const Influencerspage = () => {
                   )}
                 </div>
               </div>
-              <button className="influencer-card-button">View Profile</button>
             </div>
             
            </div>
